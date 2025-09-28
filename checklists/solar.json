@@ -1,0 +1,35 @@
+{
+  "name": "Solar PV Checklist",
+  "questions": [
+    {
+      "id": "installer_cert",
+      "text": "Is installer certified?",
+      "type": "yesno",
+      "weight": 25
+    },
+    {
+      "id": "equipment_cert",
+      "text": "Are equipment/components certified?",
+      "type": "yesno",
+      "weight": 25
+    },
+    {
+      "id": "wiring_quality",
+      "text": "Is wiring safe and compliant?",
+      "type": "yesno",
+      "weight": 20
+    },
+    {
+      "id": "customer_training",
+      "text": "Was customer trained on usage/maintenance?",
+      "type": "yesno",
+      "weight": 15
+    },
+    {
+      "id": "comments",
+      "text": "General comments",
+      "type": "text",
+      "weight": 15
+    }
+  ]
+}

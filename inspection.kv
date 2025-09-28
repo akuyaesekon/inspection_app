@@ -1,0 +1,521 @@
+#:import SlideTransition kivy.uix.screenmanager.SlideTransition
+
+<SplashScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 50
+        spacing: 20
+
+        Image:
+            source: 'assets/logo.png'
+            size_hint: None, None
+            size: 200, 200
+            pos_hint: {'center_x': 0.5}
+
+        Label:
+            text: 'Inspection Mobile App'
+            font_size: '24sp'
+            bold: True
+            size_hint_y: None
+            height: 50
+            text_size: self.width, None
+            halign: 'center'
+
+        Label:
+            text: 'Loading...'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 30
+
+<MainScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'INSPECTION APP'
+            font_size: '24sp'
+            bold: True
+            size_hint_y: None
+            height: 50
+            text_size: self.width, None
+            halign: 'center'
+
+        Button:
+            text: 'New Inspection'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 60
+            background_color: 0.2, 0.6, 0.8, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='left')
+                root.manager.current = 'new_inspection'
+
+        Button:
+            text: 'Search Inspections'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 60
+            background_color: 0.3, 0.7, 0.5, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='left')
+                root.manager.current = 'search'
+
+        Button:
+            text: 'Visualize Data'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 60
+            background_color: 0.8, 0.6, 0.2, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='left')
+                root.manager.current = 'visualization'
+
+        Button:
+            text: 'Generate Reports'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 60
+            background_color: 0.7, 0.3, 0.7, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='left')
+                root.manager.current = 'reports'
+
+<NewInspectionScreen>:
+    ScrollView:
+        do_scroll_x: False
+        do_scroll_y: True
+        BoxLayout:
+            orientation: 'vertical'
+            padding: 20
+            spacing: 15
+            size_hint_y: None
+            height: self.minimum_height
+
+            Label:
+                text: 'New Inspection'
+                font_size: '20sp'
+                bold: True
+                size_hint_y: None
+                height: 40
+                text_size: self.width, None
+                halign: 'center'
+
+            Label:
+                text: 'Checklist Type:'
+                size_hint_y: None
+                height: 30
+
+            Spinner:
+                id: checklist_spinner
+                text: 'Select Checklist'
+                size_hint_y: None
+                height: 40
+
+            Label:
+                text: 'Inspector Name:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: inspector_name
+                multiline: False
+                size_hint_y: None
+                height: 40
+                hint_text: 'Required'
+
+            Label:
+                text: 'Inspector ID:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: inspector_id
+                multiline: False
+                size_hint_y: None
+                height: 40
+                hint_text: 'Optional'
+
+            Label:
+                text: 'Facility Name:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: facility_name
+                multiline: False
+                size_hint_y: None
+                height: 40
+                hint_text: 'Required'
+
+            Label:
+                text: 'Facility License:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: facility_license
+                multiline: False
+                size_hint_y: None
+                height: 40
+                hint_text: 'Optional'
+
+            Label:
+                text: 'Physical Address:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: physical_address
+                multiline: True
+                size_hint_y: None
+                height: 60
+
+            Label:
+                text: 'Region:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: region
+                multiline: False
+                size_hint_y: None
+                height: 40
+
+            Label:
+                text: 'County:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: county
+                multiline: False
+                size_hint_y: None
+                height: 40
+
+            Label:
+                text: 'Sub-County:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: sub_county
+                multiline: False
+                size_hint_y: None
+                height: 40
+
+            Label:
+                text: 'GPS Coordinates:'
+                size_hint_y: None
+                height: 30
+
+            TextInput:
+                id: gps_coordinates
+                multiline: False
+                size_hint_y: None
+                height: 40
+                hint_text: 'Auto-detected or enter manually'
+
+            Button:
+                text: 'Start Inspection Questions'
+                font_size: '18sp'
+                size_hint_y: None
+                height: 60
+                background_color: 0.2, 0.6, 0.8, 1
+                on_press: root.start_inspection()
+
+            Button:
+                text: 'Back to Main'
+                font_size: '18sp'
+                size_hint_y: None
+                height: 50
+                background_color: 0.7, 0.3, 0.3, 1
+                on_press:
+                    root.manager.transition = SlideTransition(direction='right')
+                    root.manager.current = 'main'
+
+<InspectionQuestionsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            id: question_label
+            text: 'Question will appear here'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 100
+            text_size: self.width, None
+
+        Label:
+            id: question_type_label
+            text: ''
+            font_size: '14sp'
+            size_hint_y: None
+            height: 30
+            text_size: self.width, None
+
+        BoxLayout:
+            id: answer_input
+            size_hint_y: None
+            height: 100
+
+        BoxLayout:
+            size_hint_y: None
+            height: 60
+            spacing: 10
+
+            Button:
+                text: 'Previous'
+                size_hint_x: 0.3
+                background_color: 0.7, 0.5, 0.2, 1
+                on_press: root.previous_question()
+
+            Button:
+                text: 'Next'
+                size_hint_x: 0.7
+                background_color: 0.2, 0.6, 0.8, 1
+                on_press: root.next_question()
+
+        Button:
+            text: 'Cancel Inspection'
+            size_hint_y: None
+            height: 50
+            background_color: 0.8, 0.3, 0.3, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='right')
+                root.manager.current = 'main'
+
+<InspectionCompleteScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Inspection Complete!'
+            font_size: '20sp'
+            bold: True
+            size_hint_y: None
+            height: 40
+            text_size: self.width, None
+            halign: 'center'
+
+        Label:
+            id: score_label
+            text: 'Compliance Score: Calculating...'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 30
+
+        Label:
+            id: notice_label
+            text: 'Notice: Determining...'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 30
+
+        Label:
+            text: 'Letter to Issue:'
+            size_hint_y: None
+            height: 30
+
+        Spinner:
+            id: letter_spinner
+            values: ['None', 'Compliance Letter', 'Warning Letter', 'Show Cause Letter']
+            text: 'None'
+            size_hint_y: None
+            height: 40
+
+        Button:
+            text: 'Save Inspection'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 60
+            background_color: 0.2, 0.7, 0.3, 1
+            on_press: root.save_inspection()
+
+        Button:
+            text: 'Back to Main'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.7, 0.3, 0.3, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='right')
+                root.manager.current = 'main'
+
+<SearchScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Search Inspections'
+            font_size: '20sp'
+            bold: True
+            size_hint_y: None
+            height: 40
+            text_size: self.width, None
+            halign: 'center'
+
+        Label:
+            text: 'Search Type:'
+            size_hint_y: None
+            height: 30
+
+        Spinner:
+            id: search_type
+            values: ['Facility contains', 'County', 'Inspection ID']
+            text: 'Facility contains'
+            size_hint_y: None
+            height: 40
+
+        Label:
+            text: 'Search Value:'
+            size_hint_y: None
+            height: 30
+
+        TextInput:
+            id: search_value
+            multiline: False
+            size_hint_y: None
+            height: 40
+
+        Button:
+            text: 'Search'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 60
+            background_color: 0.2, 0.6, 0.8, 1
+            on_press: root.perform_search()
+
+        Button:
+            text: 'Back to Main'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.7, 0.3, 0.3, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='right')
+                root.manager.current = 'main'
+
+<VisualizationScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Data Visualization'
+            font_size: '20sp'
+            bold: True
+            size_hint_y: None
+            height: 40
+            text_size: self.width, None
+            halign: 'center'
+
+        Button:
+            text: 'Inspections per County'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1
+            on_press: root.show_visualization('county')
+
+        Button:
+            text: 'Compliance per Checklist'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.3, 0.7, 0.5, 1
+            on_press: root.show_visualization('compliance')
+
+        Button:
+            text: 'Inspections Trend'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.8, 0.6, 0.2, 1
+            on_press: root.show_visualization('trend')
+
+        Button:
+            text: 'Notices Distribution'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.7, 0.3, 0.7, 1
+            on_press: root.show_visualization('notices')
+
+        Button:
+            text: 'Back to Main'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.7, 0.3, 0.3, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='right')
+                root.manager.current = 'main'
+
+<ReportsScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: 'Report Generation'
+            font_size: '20sp'
+            bold: True
+            size_hint_y: None
+            height: 40
+            text_size: self.width, None
+            halign: 'center'
+
+        Label:
+            text: 'Single Inspection Report:'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 30
+
+        TextInput:
+            id: single_report_id
+            multiline: False
+            size_hint_y: None
+            height: 40
+            hint_text: 'Enter Inspection ID'
+
+        Button:
+            text: 'Generate Single Report'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.2, 0.6, 0.8, 1
+            on_press: root.generate_single_report()
+
+        Label:
+            text: 'Summary Reports:'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 30
+
+        Button:
+            text: 'Generate Summary Report'
+            font_size: '16sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.3, 0.7, 0.5, 1
+            on_press: root.generate_summary_report()
+
+        Button:
+            text: 'Back to Main'
+            font_size: '18sp'
+            size_hint_y: None
+            height: 50
+            background_color: 0.7, 0.3, 0.3, 1
+            on_press:
+                root.manager.transition = SlideTransition(direction='right')
+                root.manager.current = 'main'

@@ -1,0 +1,35 @@
+{
+  "name": "Retail Station Checklist",
+  "questions": [
+    {
+      "id": "pump_price_display",
+      "text": "Are pump prices displayed clearly?",
+      "type": "yesno",
+      "weight": 20
+    },
+    {
+      "id": "safety_equipment",
+      "text": "Is fire safety equipment available and functional?",
+      "type": "yesno",
+      "weight": 25
+    },
+    {
+      "id": "spill_kit",
+      "text": "Is spill response kit available?",
+      "type": "yesno",
+      "weight": 15
+    },
+    {
+      "id": "licenses_displayed",
+      "text": "Are all licenses displayed?",
+      "type": "yesno",
+      "weight": 20
+    },
+    {
+      "id": "general_condition",
+      "text": "General condition of facility",
+      "type": "text",
+      "weight": 20
+    }
+  ]
+}

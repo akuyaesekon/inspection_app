@@ -1,0 +1,2 @@
+inspection_id,inspection_date,checklist_type,inspector_name,inspector_id,facility_name,facility_license,physical_address,region,county,sub_county,gps_coordinates,photos,compliance_score,inspection_count,inspection_type,previous_inspection_date,notice_issued,letter_issued,pump_price_display,safety_equipment,spill_kit,licenses_displayed,general_condition
+INS-20250928-001,2025-09-28T11:37:07,Retail Station Checklist,John Doe,33,Nairobi Hospital,,190,Rift Valley,Turkana,Turkana Central,"-1.2833,36.8167",,100.0,1,New,,None,Compliance Letter,Y,Y,Y,Y,Good
